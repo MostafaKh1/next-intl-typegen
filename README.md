@@ -154,18 +154,35 @@ export type TranslationKey = "HomePage.title" | "HomePage.description" | "HomePa
 
 ### Usage in Code
 
+**Basic Usage (No Import Required)**
+
+The generated types work automatically through module augmentation. You don't need to import anything for basic type safety:
+
+```typescript
+import { getTranslations } from "next-intl/server";
+
+// Type-safe translation access - works automatically!
+const t = await getTranslations("HomePage");
+const title = t("title"); // ✅ Type-safe
+const invalid = t("invalidKey"); // ❌ TypeScript error
+```
+
+**Explicit Type Usage (Import Required)**
+
+Only import types when you need to use them explicitly in your code:
+
 ```typescript
 import { getTranslations } from "next-intl/server";
 import type { Namespace, TranslationKey } from "@/lib/i18n/__generated__/types";
 
-// Type-safe translation access
-const t = await getTranslations("HomePage");
-const title = t("title"); // ✅ Type-safe
-const invalid = t("invalidKey"); // ❌ TypeScript error
-
-// Type-safe namespace
+// Type-safe namespace variables
 const namespace: Namespace = "HomePage"; // ✅
 const invalidNamespace: Namespace = "Invalid"; // ❌ TypeScript error
+
+// Type-safe function parameters
+function handleTranslation(key: TranslationKey) {
+  // ...
+}
 ```
 
 ## 🔧 Configuration
@@ -218,7 +235,7 @@ Constant array of all namespace names.
 
 ## 🤝 Integration with next-intl
 
-This script is designed to work seamlessly with `next-intl`. The generated types automatically extend the `use-intl` module types:
+This script is designed to work seamlessly with `next-intl`. The generated types automatically extend the `use-intl` module types through module augmentation:
 
 ```typescript
 declare module "use-intl" {
@@ -228,7 +245,7 @@ declare module "use-intl" {
 }
 ```
 
-This ensures type safety throughout your Next.js application when using `next-intl`.
+**No imports required!** This ensures type safety throughout your Next.js application automatically when using `next-intl` functions like `getTranslations()`, `useTranslations()`, etc. The types are picked up automatically by TypeScript - you only need to import the types if you want to use them explicitly in your own code.
 
 ## 🐛 Troubleshooting
 
