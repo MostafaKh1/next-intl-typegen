@@ -1,0 +1,30 @@
+{
+  "name": "i18n-types-generator",
+  "version": "1.0.0",
+  "description": "Automatically generate TypeScript types for i18n message files",
+  "type": "module",
+  "main": "generate-i18n-types.mjs",
+  "scripts": {
+    "generate": "node generate-i18n-types.mjs"
+  },
+  "keywords": [
+    "i18n",
+    "internationalization",
+    "typescript",
+    "type-generation",
+    "next-intl",
+    "use-intl",
+    "translation",
+    "types"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/i18n-types-generator.git"
+  }
+}
+
